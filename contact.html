@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact – Glow_skin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffeaea;
+            color: #333;
+        }
+
+        header {
+            background-color: #fff;
+            padding: 20px;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #e39aa9;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #d67b89;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            border: 1px solid #e8b6bf;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: #d67b89;
+        }
+
+        textarea {
+            height: 120px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            background-color: #e39aa9;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #d67b89;
+        }
+
+        footer {
+            margin-top: 40px;
+            background-color: #fff;
+            color: #666;
+            text-align: center;
+            padding: 15px;
+            font-size: 14px;
+            box-shadow: 0 -2px 4px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+<header>Contact – Glow_Beauty</header>
+
+<div class="container">
+    <h2>Formulaire de commande</h2>
+
+    <form onsubmit="return verifierFormulaire()" method="post" action="admin.php">
+        
+        <label>Nom complet :</label>
+        <input type="text" name="fullname" placeholder="Votre nom et prénom" required>
+
+        <label>Email :</label>
+        <input type="email" name="email" placeholder="exemple@gmail.com" required>
+
+        <label>Numéro de téléphone :</label>
+        <input type="text" name="phone" placeholder="20 000 000" required>
+
+        <label>Adresse complète :</label>
+        <textarea placeholder="Rue, ville, code postal…" name="address" required></textarea>
+         
+   
+        <label>Produit souhaité :</label>
+        <select required  name="product">
+            <option value="">-- Choisir un produit --</option>
+            <option>Sérum Vitamine C</option>
+            <option>Crème Hydratante</option>
+            <option>Gel Nettoyant</option>
+            <option>Masque Argile Rose</option>
+            <option>Crème Solaire SPF50</option>
+            <option>Toner à la Rose</option>
+            <option>Baume à Lèvres</option>
+        </select>
+
+        <label>Message :</label>
+        <textarea placeholder="Informations supplémentaires…" name="message"></textarea>
+
+        <button type="submit">Envoyer la commande</button>
+    </form>
+</div>
+<script src="controle.js"></script>
+<footer>© 2025 GLOW_SkIN. Tous droits réservés.</footer>
+
+</body>
+</html>

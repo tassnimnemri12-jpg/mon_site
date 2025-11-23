@@ -1,0 +1,360 @@
+ 
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glow_Beauty</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+      
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .nav-links a {
+            margin-right: 20px;
+            text-decoration: none;
+            color: #666;
+            font-size: 16px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #000;
+        }
+
+        .brand {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: #000;
+        }
+
+        .brand a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .icons button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 15px;
+        }
+
+        .icons svg {
+            width: 24px;
+            height: 24px;
+            stroke: #666;
+            transition: stroke 0.3s ease;
+        }
+
+        .icons button:hover svg {
+            stroke: #000;
+        }
+
+        /* Main */
+        main {
+            padding-top: 80px;
+        }
+
+        .hero {
+            height: 100vh;
+            background: url(pinkskincare.jpeg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 64px;
+            margin-bottom: 24px;
+        }
+
+        .hero a {
+            display: inline-block;
+            padding: 12px 32px;
+            background-color: #fff;
+            color: #000;
+            text-decoration: none;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background-color 0.3s ease;
+        }
+
+        .hero a:hover {
+            background-color: #e5e5e5;
+        }
+
+        
+        footer {
+            background-color: #fff;
+            padding: 24px 0;
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                height: auto;
+                padding: 10px 20px;
+            }
+
+            .nav-links {
+                margin-bottom: 10px;
+            }
+
+            .brand {
+                font-size: 28px;
+                margin: 10px 0;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="container">
+            
+            <div class="nav-links">
+                <a href="contact.html">Contact</a>
+                <a href="produit.html">Collections</a>
+            </div>
+
+            
+           
+            <div class="brand">
+                <a href="/">Glow_Skin</a>
+            </div>
+           
+            <div class="header-right">
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Rechercher un produit...">
+        <button onclick="searchProduct()">
+            🔍
+        </button>
+    </div>
+
+    🛒<button class="cart-btn" onclick="openCart()">
+        
+    </button>
+</div>
+    </header>
+
+  
+    <main>
+        
+        <section class="hero">
+            <div class="hero-content">
+                <h1>New Collection</h1>
+                <a href="produit.html"> Discover</a>
+            </div>
+        </section>
+    </main>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Footer Example</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        footer {
+            background-color: #ffe6e6; 
+            color: #333;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            font-family: Arial, sans-serif;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 10px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .footer-section a {
+            color: #333;
+            text-decoration: none;
+            margin-bottom: 5px;
+        }
+
+        .footer-section a:hover {
+            text-decoration: underline;
+        }
+
+        .social-icons a {
+            margin-left: 10px;
+            color: #333;
+            font-size: 18px;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+        .footer-right p {
+            margin: 5px 0;
+            font-size: 12px;
+            color: #666;
+        }
+        .header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.search-box {
+    display: flex;
+    background: #fff;
+    border: 1px solid #ccc;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.search-box input {
+    border: none;
+    padding: 8px 12px;
+    outline: none;
+    width: 180px;
+}
+
+.search-box button {
+    background: #e8b6bf;
+    border: none;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.cart-btn {
+    background: #fff;
+    border: 1px solid #ccc;
+    padding: 8px 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+.cart-btn:hover,
+.search-box button:hover {
+    background: #d67b89;
+    color: #fff;
+}
+
+    </style>
+</head>
+<body>
+    <footer>
+        <div class="footer-section">
+            <h3>Pages</h3>
+            <a href="#">About</a>
+            <a href="#">Terms and Conditions</a>
+            <a href="#">Refund Policy</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Contact</a>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <div class="social-icons">
+                <a href="https://www.instagram.com/glowskin_shop/"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-tiktok"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+        </div>
+        <div class="footer-right">
+            
+        </div>
+    </footer>
+    <script>
+function searchProduct() {
+    var text = document.getElementById("searchInput").value;
+
+    if (text === "") {
+        alert("Veuillez entrer un nom de produit.");
+    } else {
+        alert("Recherche : " + text);
+        
+    }
+}
+
+function openCart() {
+    alert("Panier ouvert !");
+    
+}
+</script>
+
+</body>
+</html>
+    
+    <footer>
+        <p>© 2025 GLOW_SKIN.    Tous droits réservés.</p>
+    </footer>
+</body>
+</html>

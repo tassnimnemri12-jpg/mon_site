@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique en ligne des produits skin care</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f9e6e2; 
+            color: #333;
+        }
+
+        header {
+            background-color: #f7c6c2; 
+            color: #333;
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        header h1 {
+            font-size: 64px;
+            margin-bottom: 25px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .product-card h3 {
+            font-size: 1.2rem;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .product-card p {
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .product-card .price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #e89c98; 
+            margin-bottom: 1rem;
+        }
+
+        .product-card button {
+            background-color: #C2185B; 
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .product-card button:hover {
+            background-color: #AD1457; 
+        }
+
+        .quantity-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .quantity-container button {
+            padding: 5px 10px;
+            margin: 0 5px;
+            font-weight: bold;
+        }
+
+        .quantity-container input {
+            width: 50px;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        footer {
+            background-color: #f7c6c2;
+            color: #333;
+            text-align: center;
+            padding: 1rem;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+        }
+
+        @media (max-width: 600px) {
+            .products {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+        }
+
+        .btn-order {
+            display: inline-block;
+            padding: 12px 28px;
+            background: linear-gradient(135deg, #f7c6c2, #C2185B);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 30px;
+            box-shadow: 0 4px 10px rgba(227, 154, 169, 0.4);
+            transition: 0.3s ease;
+        }
+
+        .btn-order:hover {
+            background: linear-gradient(135deg, #e39ac7, #C2185B);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 14px rgba(214, 123, 137, 0.5);
+        }
+
+        #message {
+            display: none;
+            text-align: center;
+            color: green;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Glow_Skin_Product</h1>
+        <a class="btn-order" href="contact.html">Passer une commande</a>
+    </header>
+
+    <div id="message">Produit ajouté au panier !</div>
+
+    <section class="products">
+
+        <div class="product-card">
+            <img src="serum1.jpeg" alt="Sérum Vitamine C">
+            <h3>Sérum Vitamine C</h3>
+            <p>La Roche-Posay Pure Vitamin C12 Serum. Radiance & Youth in Every Drop</p>
+            <p class="price">35 DT</p>
+            <div class="quantity-container">
+                <button onclick="decreaseQty('qty-serum1')">-</button>
+                <input type="number" id="qty-serum1" value="1" min="1">
+                <button onclick="increaseQty('qty-serum1')">+</button>
+            </div>
+            <button onclick="addToCart('Sérum Vitamine C','35','serum1.jpeg', document.getElementById('qty-serum1').value)">Ajouter au panier</button>
+        </div>
+
+        <div class="product-card">
+            <img src="creme.jpeg" alt="Crème Hydratante">
+            <h3>Crème Hydratante</h3>
+            <p>Avec sa texture fondante et onctueuse sans fini gras, la peau retrouve douceur et confort</p>
+            <p class="price">45 DT</p>
+            <div class="quantity-container">
+                <button onclick="decreaseQty('qty-creme')">-</button>
+                <input type="number" id="qty-creme" value="1" min="1">
+                <button onclick="increaseQty('qty-creme')">+</button>
+            </div>
+            <button onclick="addToCart('Crème Hydratante','45','creme.jpeg', document.getElementById('qty-creme').value)">Ajouter au panier</button>
+        </div>
+
+        <div class="product-card">
+            <img src="gelnettoyant.jpeg" alt="Gel Nettoyant">
+            <h3>Gel Nettoyant</h3>
+            <p>Nettoyant quotidien pour le buste, les épaules et le dos des peaux à tendance acnéique.</p>
+            <p class="price">25 DT</p>
+            <div class="quantity-container">
+                <button onclick="decreaseQty('qty-gel')">-</button>
+                <input type="number" id="qty-gel" value="1" min="1">
+                <button onclick="increaseQty('qty-gel')">+</button>
+            </div>
+            <button onclick="addToCart('Gel Nettoyant','25','gelnettoyant.jpeg', document.getElementById('qty-gel').value)">Ajouter au panier</button>
+        </div>
+
+        <div class="product-card">
+            <img src="masque.jpeg" alt="Masque Argile Rose">
+            <h3>Masque Argile Rose</h3>
+            <p>BIO AKTIVE ROSE MASKE ARGILE ROSE LIFT I CALM I HYDRATE Vorteile: Hydratisiert matten Teint.</p>
+            <p class="price">20 DT</p>
+            <div class="quantity-container">
+                <button onclick="decreaseQty('qty-masque')">-</button>
+                <input type="number" id="qty-masque" value="1" min="1">
+                <button onclick="increaseQty('qty-masque')">+</button>
+            </div>
+            <button onclick="addToCart('Masque Argile Rose','20','masque.jpeg', document.getElementById('qty-masque').value)">Ajouter au panier</button>
+        </div>
+
+        <div class="product-card">
+            <img src="ecrant.jpeg" alt="Crème Solaire SPF50">
+            <h3>Crème Solaire SPF50</h3>
+            <p>Une crème solaire haute protection à large spectre contre les UVA enrichie en Eau Thermale de La Roche-Posay.</p>
+            <p class="price">55 DT</p>
+            <div class="quantity-container">
+                <button onclick="decreaseQty('qty-ecran')">-</button>
+                <input type="number" id="qty-ecran" value="1" min="1">
+                <button onclick="increaseQty('qty-ecran')">+</button>
+            </div>
+            <button onclick="addToCart('Crème Solaire SPF50','55','ecrant.jpeg', document.getElementById('qty-ecran').value)">Ajouter au panier</button>
+        </div>
+
+        <div class="product-card">
+            <img src="toner.jpeg" alt="Toner à la Rose">
+            <h3>Toner à la Rose</h3>
+            <p>Formules à l'eau de rose pour les peaux sensibles et à l'aloe vera pour les peaux normales.</p>
+            <p class="price">20 DT</p>
+            <div class="quantity-container">
+                <button onclick="decreaseQty('qty-toner')">-</button>
+                <input type="number" id="qty-toner" value="1" min="1">
+                <button onclick="increaseQty('qty-toner')">+</button>
+            </div>
+            <button onclick="addToCart('Toner à la Rose','20','toner.jpeg', document.getElementById('qty-toner').value)">Ajouter au panier</button>
+        </div>
+
+       
+        <div class="product-card">
+            <img src="aveeno.jpeg" alt="Skin Body Care">
+            <h3>Skin Body Care</h3>
+            <p>Confortable et stylé, parfait pour toutes saisons</p>
+            <p class="price">30 DT</p>
+            <div class="quantity-container">
+                <button onclick="decreaseQty('qty-aveeno')">-</button>
+                <input type="number" id="qty-aveeno" value="1" min="1">
+                <button onclick="increaseQty('qty-aveeno')">+</button>
+            </div>
+            <button onclick="addToCart('Skin Body Care','30','aveeno.jpeg', document.getElementById('qty-aveeno').value)">Ajouter au panier</button>
+        </div>
+
+        <div class="product-card">
+            <img src="baume.jpeg" alt="Baume Lèvre">
+            <h3>Baume Lèvre</h3>
+            <p>Le baume à lèvres très réparateur Vita Citral d’Asepta pour soulager les lèvres gercées</p>
+            <p class="price">22 DT</p>
+            <div class="quantity-container">
+                <button onclick="decreaseQty('qty-baume')">-</button>
+                <input type="number" id="qty-baume" value="1" min="1">
+                <button onclick="increaseQty('qty-baume')">+</button>
+            </div>
+            <button onclick="addToCart('Baume Lèvre','22','baume.jpeg', document.getElementById('qty-baume').value)">Ajouter au panier</button>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2025 Boutique en ligne des produits skin care. Tous droits réservés.</p>
+        <a class="btn-order" href="contact.html">Passer une commande</a>
+    </footer>
+
+    <script>
+        function increaseQty(id) {
+            let input = document.getElementById(id);
+            input.value = parseInt(input.value) + 1;
+        }
+
+        function decreaseQty(id) {
+            let input = document.getElementById(id);
+            if (parseInt(input.value) > 1) {
+                input.value = parseInt(input.value) - 1;
+            }
+        }
+
+        function addToCart(name, price, image, quantity) {
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push({name: name, price: price, image: image, quantity: quantity});
+            localStorage.setItem("cart", JSON.stringify(cart));
+
+            const msg = document.getElementById("message");
+            msg.style.display = "block";
+            setTimeout(() => { msg.style.display = "none"; }, 1000);
+
+            setTimeout(() => { window.location.href = "panier.html"; }, 200);
+        }
+    </script>
+
+</body>
+</html>

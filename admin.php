@@ -25,6 +25,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     mysqli_close($conn);
 } else {
-    echo "Accès interdit.";
+    echo "Accès interdit!!.";
 }
 ?>
